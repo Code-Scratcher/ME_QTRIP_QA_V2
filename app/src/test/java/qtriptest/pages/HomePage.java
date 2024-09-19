@@ -59,7 +59,7 @@ public class HomePage {
             return true;
         } catch (Exception e) {
             //TODO: handle exception
-            System.err.println();
+            System.err.println(e);
             return false;
         }
     }
@@ -70,7 +70,7 @@ public class HomePage {
             return true; 
         } catch (Exception e) {
             //TODO: handle exception
-            System.err.println();
+            System.err.println(e);
             return false;
         }
     }
@@ -89,7 +89,7 @@ public class HomePage {
             return false;
         } catch (Exception e) {
             //TODO: handle exception
-            System.err.println();
+            System.err.println(e);
             return false;
         }
     }
@@ -104,7 +104,7 @@ public class HomePage {
             return false;
         } catch (Exception e) {
             //TODO: handle exception
-            System.err.println();
+            System.err.println(e);
             return false;
         }
     }
@@ -122,7 +122,7 @@ public class HomePage {
                 return false;
         } catch (Exception e) {
             //TODO: handle exception
-            System.err.println();
+            System.err.println(e);
             return false;
         }
     } 
@@ -133,7 +133,7 @@ public class HomePage {
             return true;
         } catch (Exception e) {
             //TODO: handle exception
-            System.err.println();
+            System.err.println(e);
             return false;
         }
     }
@@ -144,7 +144,7 @@ public class HomePage {
             return true;
         } catch (Exception e) {
             //TODO: handle exception
-            System.err.println();
+            System.err.println(e);
             return false;
         }
     }
@@ -155,7 +155,7 @@ public class HomePage {
             return true;
         } catch (Exception e) {
             //TODO: handle exception
-            System.err.println();
+            System.err.println(e);
             return false;
         }
     }
@@ -166,7 +166,7 @@ public class HomePage {
             return true;
         } catch (Exception e) {
             //TODO: handle exception
-            System.err.println();
+            System.err.println(e);
             return false;
         }
     }
@@ -177,7 +177,7 @@ public class HomePage {
             return true;
         } catch (Exception e) {
             //TODO: handle exception
-            System.err.println();
+            System.err.println(e);
             return false;
         }
     }

@@ -35,7 +35,7 @@ public class LoginPage {
             return true;
         } catch (Exception e) {
             //TODO: handle exception
-            System.err.println();
+            System.err.println(e);
             return false;
         }
     }
@@ -52,7 +52,7 @@ public class LoginPage {
             return true;
         } catch (Exception e) {
             //TODO: handle exception
-            System.err.println();
+            System.err.println(e);
             return false;
         }
     }

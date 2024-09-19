@@ -40,7 +40,7 @@ public class HistoryPage {
             }
         } catch (Exception e) {
             //TODO: handle exception
-            System.err.println();
+            System.err.println(e);
         }
     }
 
@@ -55,7 +55,7 @@ public class HistoryPage {
             return false;
         } catch (Exception e) {
             //TODO: handle exception
-            System.err.println();
+            System.err.println(e);
             return false;
         }
     }
@@ -71,7 +71,7 @@ public class HistoryPage {
             return false;
         } catch (Exception e) {
             //TODO: handle exception
-            System.err.println();
+            System.err.println(e);
             return false;
         }
     }

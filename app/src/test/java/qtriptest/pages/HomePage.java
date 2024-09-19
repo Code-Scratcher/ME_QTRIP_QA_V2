@@ -1,6 +1,7 @@
 package qtriptest.pages;
 
 import java.util.List;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.FindAll;
@@ -74,6 +75,42 @@ public class HomePage {
         }
     }
 
+    public Boolean selectCity(String cityName) throws InterruptedException {
+        try {
+            for(WebElement city : cityDataElement)
+            {
+                if(city.findElement(By.xpath(".//div[@class='tile-text text-center']/h5"))
+                .getText().contains(cityName))
+                {
+                    city.click();
+                    return true;
+                }
+            }
+            return false;
+        } catch (Exception e) {
+            //TODO: handle exception
+            System.err.println();
+            return false;
+        }
+    }
+
+    // use to click and search from autocomplete
+    public Boolean selectCity() throws InterruptedException {
+        try {
+            if(!searchResultElement.getText().trim().equals("No City found")){
+                searchResultElement.click();
+                return true;
+            }
+            return false;
+        } catch (Exception e) {
+            //TODO: handle exception
+            System.err.println();
+            return false;
+        }
+    }
+
+    
+
     public Boolean verifySearchResult(String cityName)throws InterruptedException {
         try {
             if(searchResultElement.getText().trim().equalsIgnoreCase(cityName)){
@@ -115,6 +152,28 @@ public class HomePage {
     public Boolean cickHome() throws InterruptedException {
         try {
             homeURLElement.click();
+            return true;
+        } catch (Exception e) {
+            //TODO: handle exception
+            System.err.println();
+            return false;
+        }
+    }
+
+    public Boolean cickRegister() throws InterruptedException {
+        try {
+            registerButtonElement.click();
+            return true;
+        } catch (Exception e) {
+            //TODO: handle exception
+            System.err.println();
+            return false;
+        }
+    }
+
+    public Boolean cickLogin() throws InterruptedException {
+        try {
+            loginButtonElement.click();
             return true;
         } catch (Exception e) {
             //TODO: handle exception

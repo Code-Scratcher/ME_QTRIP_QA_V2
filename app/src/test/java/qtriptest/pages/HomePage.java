@@ -1,5 +1,6 @@
 package qtriptest.pages;
 
+import java.util.List;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.FindAll;
@@ -16,11 +17,22 @@ public class HomePage {
         PageFactory.initElements(new AjaxElementLocatorFactory(driver, 10), this);
     }
 
+    // WebElements in logedOut state
+
     @FindAll({
         @FindBy(id = "autocomplete"),
         @FindBy(xpath = "//input[contains(@placeholder,'Search a City ')]")
     })
     WebElement cityInpuElement;
+
+    @FindBy(xpath = "//*[@id='results']//*[contains(text(),'No City found')]")
+    WebElement noCityFoundElement; // autocomplete search when no result available
+
+    @FindBy(xpath = "//*[@id='results']//a[contains(text(),'')]")
+    WebElement searchResultElement; // autocomplete search
+
+    @FindBy(xpath = "//div[@class='content text-white']//a")
+    List<WebElement> cityDataElement; //all city elements on Page
 
     @FindBy(xpath = "//div[@id='navbarNavDropdown']//a[contains(text(),'Home')]")
     WebElement homeURLElement;
@@ -28,14 +40,15 @@ public class HomePage {
     @FindBy(xpath = "//div[@id='navbarNavDropdown']//a[contains(text(),'Reservations')]")
     WebElement reservationsElement;
 
+    @FindBy(xpath = "//div[@id='navbarNavDropdown']//a[contains(text(),'Login Here')]")
+    WebElement loginButtonElement;
+
+    @FindBy(xpath = "//div[@id='navbarNavDropdown']//a[contains(text(),'Register')]")
+    WebElement registerButtonElement;
+
+    // New WebElements in LogedInState
     @FindBy(xpath = "//div[@id='navbarNavDropdown']//div[contains(text(),'Logout')]")
     WebElement logoutElement;
-
-    @FindBy(xpath = "//*[@id='results']//*[contains(text(),'No City found')]")
-    WebElement noCityFoundElement;
-
-    @FindBy(xpath = "//*[@id='results']//*[contains(text(),'')]")
-    WebElement searchResultElement;
 
     public Boolean navigateToHomePage()throws InterruptedException {
         try {

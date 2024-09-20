@@ -21,12 +21,9 @@ public class testCase_01 {
 
 	// Iinitialize webdriver for our Unit Tests
 	@BeforeClass(enabled = true, alwaysRun = true)
-	public static void createDriver() throws MalformedURLException {
+	public static void setupDriver() throws MalformedURLException {
 		logStatus("driver", "Initializing driver", "Started");
-		final DesiredCapabilities capabilities = new DesiredCapabilities();
-		capabilities.setBrowserName(BrowserType.CHROME);
-		driver = new RemoteWebDriver(new URL("http://localhost:8082/wd/hub"), capabilities);
-		logStatus("driver", "Initializing driver", "Success");
+		driver = DriverSingleton.createDriver();
 	}
 
 
@@ -39,8 +36,8 @@ public class testCase_01 {
 
     @AfterClass(alwaysRun = true, enabled = true)
 	public static void quitDriver(){
-        driver.close();
-        driver.quit();
+        logStatus("driver", "Closing driver", "End");
+		DriverSingleton.closeDriver();
     }
 
 }

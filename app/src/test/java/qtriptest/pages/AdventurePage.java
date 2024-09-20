@@ -2,6 +2,7 @@ package qtriptest.pages;
 
 import java.util.List;
 import org.apache.poi.hssf.record.PageBreakRecord.Break;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.FindBy;
@@ -28,6 +29,12 @@ public class AdventurePage {
 
     @FindBy(xpath = "//select[@id='category-select']//parent::div//*[contains(text(),'Clear')]")
     WebElement categoryClearButton;
+
+    @FindBy(id = "search-adventures")
+    WebElement searchAdventuresInputElement;
+
+    @FindBy(xpath = "//input[@id='search-adventures']//following-sibling::div[contains(text(),'Clear')]")
+    WebElement searchAdventuresClearButtonElement;
 
     @FindBy(xpath = "//div[@id='data']//descendant::a")
     List<WebElement> adventuresElements;
@@ -99,6 +106,31 @@ public class AdventurePage {
     }
 
     public int getResultCount() {
+        try {
+            int resultCount = 0;
+            resultCount = adventuresElements.size();
+            return resultCount;
+        } catch (Exception e) {
+            //TODO: handle exception
+            System.err.println(e);
+            return -1;
+        }
+    }
 
+    public void selectAdventure(String adventureName) throws InterruptedException {
+        try {
+            for (WebElement adventuresElement : adventuresElements) {
+                if(adventuresElement.findElement(By.xpath("./descendant::*[@class='text-left'][1]"))
+                .getText()
+                .equals(adventureName)){
+                    adventuresElement.click();
+                    Thread.sleep(1000);
+                    break;
+                }
+            }
+        } catch (Exception e) {
+            //TODO: handle exception
+            System.err.println(e);
+        }
     }
 }

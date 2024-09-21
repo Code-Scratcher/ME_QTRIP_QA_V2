@@ -36,6 +36,8 @@ public class RegisterPage {
 
     public Boolean registerUser(String username, String password, Boolean makeUserDynamic) throws InterruptedException {
         try {
+            driver.get(registerPageURL);
+            
             String testDataUserName;
             UUID uuid = UUID.randomUUID();
             String uuidString = uuid.toString().replace("-", "");

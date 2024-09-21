@@ -44,7 +44,7 @@ public class HomePage {
     @FindBy(xpath = "//div[@id='navbarNavDropdown']//a[contains(text(),'Login Here')]")
     WebElement loginButtonElement;
 
-    @FindBy(xpath = "//div[@id='navbarNavDropdown']//a[contains(text(),'Register')]")
+    @FindBy(xpath = "//div[@id='navbarNavDropdown']//a[contains(text(),'Register')]/parent::*")
     WebElement registerButtonElement;
 
     // New WebElements in LogedInState
@@ -181,5 +181,31 @@ public class HomePage {
             return false;
         }
     }
+
+    public Boolean isUserLogedIn() throws InterruptedException {
+        try {
+            if(logoutElement.isDisplayed())
+                return true;
+            else
+                return false;
+        } catch (Exception e) {
+            //TODO: handle exception
+            System.err.println(e);
+            return false;
+        }
+    }
+
+    // public Boolean isUserLogedOut() throws InterruptedException {
+    //     try {
+    //         if(loginButtonElement.isDisplayed())
+    //             return true;
+    //         else
+    //             return false;
+    //     } catch (Exception e) {
+    //         //TODO: handle exception
+    //         System.err.println(e);
+    //         return false;
+    //     }
+    // }
 }
 

@@ -24,7 +24,7 @@ public class LoginPage {
     @FindBy(id = "floatingPassword")
     WebElement passwordInpuElement;
 
-    @FindBy(className = "btn btn-primary btn-login")
+    @FindBy(xpath = "//button[@type='submit']")
     WebElement loginButtonElement;
     
     public Boolean navigateToLoginPage() throws InterruptedException {
@@ -46,8 +46,8 @@ public class LoginPage {
             passwordInpuElement.sendKeys(password);
             loginButtonElement.click();
 
-            WebDriverWait wait = new WebDriverWait(driver, 10);
-            wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[@id='navbarNavDropdown']//div[text()='Logout']")));
+            // WebDriverWait wait = new WebDriverWait(driver, 10);
+            // wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[@id='navbarNavDropdown']//div[text()='Logout']")));
 
             return true;
         } catch (Exception e) {

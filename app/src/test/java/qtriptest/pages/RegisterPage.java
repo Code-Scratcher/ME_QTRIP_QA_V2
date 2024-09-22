@@ -31,8 +31,8 @@ public class RegisterPage {
     @FindBy(name = "confirmpassword")
     WebElement confirmPasswordElement;
 
-    @FindBy(className = "btn btn-primary btn-login")
-    WebElement registerButtonElement;
+    @FindBy(xpath = "//button[@type='submit']")
+    WebElement registerNowButtonElement;
 
     public Boolean registerUser(String username, String password, Boolean makeUserDynamic) throws InterruptedException {
         try {
@@ -43,7 +43,7 @@ public class RegisterPage {
             String uuidString = uuid.toString().replace("-", "");
 
             if(makeUserDynamic)
-                testDataUserName = username + "_" + uuidString;
+                testDataUserName = username + uuidString;
             else
                 testDataUserName = username;
             
@@ -51,11 +51,11 @@ public class RegisterPage {
             passwordElement.sendKeys(password);
             confirmPasswordElement.sendKeys(password);
 
-            registerButtonElement.click();
+            registerNowButtonElement.click();
 
             WebDriverWait wait = new WebDriverWait(driver, 10);
             if(makeUserDynamic){
-                wait.until(ExpectedConditions.urlToBe("https://qtripdynamic-qa-frontend.vercel.app/pages/login"));
+                this.lastGeneratedUsername = testDataUserName;
             }
             else
                 wait.until(ExpectedConditions.alertIsPresent());

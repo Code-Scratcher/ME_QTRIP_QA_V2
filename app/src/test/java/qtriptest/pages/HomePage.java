@@ -44,7 +44,7 @@ public class HomePage {
     @FindBy(xpath = "//div[@id='navbarNavDropdown']//a[contains(text(),'Login Here')]")
     WebElement loginButtonElement;
 
-    @FindBy(xpath = "//div[@id='navbarNavDropdown']//a[contains(text(),'Register')]/parent::*")
+    @FindBy(xpath = "//div[@id='navbarNavDropdown']//a[contains(text(),'Register')]")
     WebElement registerButtonElement;
 
     // New WebElements in LogedInState

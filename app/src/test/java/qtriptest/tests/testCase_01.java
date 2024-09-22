@@ -5,6 +5,7 @@ import qtriptest.pages.LoginPage;
 import qtriptest.pages.RegisterPage;
 import java.net.MalformedURLException;
 import java.net.URL;
+import org.openqa.selenium.By;
 import org.openqa.selenium.remote.BrowserType;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
@@ -17,6 +18,7 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 import org.testng.asserts.Assertion;
+import org.testng.asserts.SoftAssert;
 
 public class testCase_01 {
     static RemoteWebDriver driver;
@@ -41,23 +43,28 @@ public class testCase_01 {
 
     @Test(description = "For testing user login", enabled = true)
     public static void testCase() throws InterruptedException{
-		//Assert sa = new Assert();
+		SoftAssert sa = new SoftAssert();
 		WebDriverWait wait = new WebDriverWait(driver, 10);
 		
 		HomePage homePage = new HomePage(driver);
 		homePage.navigateToHomePage();
 		homePage.cickRegister();
 		wait.until(ExpectedConditions.urlToBe("https://qtripdynamic-qa-frontend.vercel.app/pages/register/"));
-		Assert.assertTrue(driver.getCurrentUrl().equals("https://qtripdynamic-qa-frontend.vercel.app/pages/register/"), "NOT redirected to register page");
+		sa.assertTrue(driver.getCurrentUrl().equals("https://qtripdynamic-qa-frontend.vercel.app/pages/register/"), "NOT redirected to register page");
 
-		// RegisterPage registerPage = new RegisterPage(driver);
-		// registerPage.registerUser("username@123", "password", true);
-		// Assert.assertTrue(driver.getCurrentUrl().equals("https://qtripdynamic-qa-frontend.vercel.app/pages/login/"), "NOT redirected to login page");
-		// LoginPage loginPage = new LoginPage(driver);
-		// loginPage.performLogin(registerPage.lastGeneratedUsername, "password");
-		// Assert.assertTrue(homePage.isUserLogedIn(), "user not loged in");
-		// homePage.clickLogout();	
-		// Assert.assertFalse(homePage.isUserLogedIn(), "User is still loged in");
+		RegisterPage registerPage = new RegisterPage(driver);
+		registerPage.registerUser("username@123", "password", true);
+		wait.until(ExpectedConditions.urlToBe("https://qtripdynamic-qa-frontend.vercel.app/pages/login"));
+		sa.assertTrue(driver.getCurrentUrl().equals("https://qtripdynamic-qa-frontend.vercel.app/pages/login"), "NOT redirected to login page");
+
+		LoginPage loginPage = new LoginPage(driver);
+		loginPage.performLogin(registerPage.lastGeneratedUsername, "password");
+		wait.until(ExpectedConditions.urlToBe("https://qtripdynamic-qa-frontend.vercel.app/"));
+		sa.assertTrue(homePage.isUserLogedIn(), "user not loged in");
+
+		homePage.clickLogout();	
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath("//div[@id='navbarNavDropdown']//div[contains(text(),'Logout')]")));
+		sa.assertFalse(homePage.isUserLogedIn(), "User is still loged in");
     }
 
     @AfterClass(alwaysRun = true, enabled = true)

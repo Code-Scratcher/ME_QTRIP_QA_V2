@@ -70,7 +70,7 @@ public class testCase_01 {
     @AfterClass(alwaysRun = true, enabled = true)
 	public void closeDriver() {
 		System.out.println("Quit Driver");
-            // driver.close();
+			driver.close();
             driver.quit();
     }
 

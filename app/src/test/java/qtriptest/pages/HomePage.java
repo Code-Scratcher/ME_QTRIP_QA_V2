@@ -15,7 +15,7 @@ public class HomePage {
 
     public HomePage(RemoteWebDriver driver) {
         this.driver = driver ;
-        PageFactory.initElements(new AjaxElementLocatorFactory(driver, 10), this);
+        PageFactory.initElements(new AjaxElementLocatorFactory(driver, 20), this);
     }
 
     // WebElements in logedOut state
@@ -52,16 +52,8 @@ public class HomePage {
     WebElement logoutElement;
 
     public Boolean navigateToHomePage()throws InterruptedException {
-        try {
-            if(!this.driver.getCurrentUrl().equals(homePageURL)) {
-                this.driver.get(homePageURL);
-            }
+            driver.get(this.homePageURL);
             return true;
-        } catch (Exception e) {
-            //TODO: handle exception
-            System.err.println(e);
-            return false;
-        }
     }
 
     public Boolean searchCity(String cityName)throws InterruptedException {

@@ -1,7 +1,6 @@
 package qtriptest.pages;
 
 import java.util.List;
-import org.apache.poi.hssf.record.PageBreakRecord.Break;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.RemoteWebDriver;

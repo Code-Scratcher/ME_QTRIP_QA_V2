@@ -34,6 +34,7 @@ public class testCase_01 {
 		final DesiredCapabilities capabilities = new DesiredCapabilities();
 		capabilities.setBrowserName(BrowserType.CHROME);
 		driver = new RemoteWebDriver(new URL("http://localhost:8082/wd/hub"), capabilities);
+		driver.manage().window().maximize();
         return driver;
     }
 

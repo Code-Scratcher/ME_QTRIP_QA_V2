@@ -47,7 +47,9 @@ public class testCase_02 {
 
 		Thread.sleep(3000);
 		homePage.searchCity("Bhubaneswar");
+		Thread.sleep(3000);
 		wait.until(ExpectedConditions.visibilityOf(homePage.noCityFoundElement));
+		Thread.sleep(1000);
 		sa.assertTrue(homePage.noCityFoundElement.isDisplayed(), "no city found is not displayed");
 
 

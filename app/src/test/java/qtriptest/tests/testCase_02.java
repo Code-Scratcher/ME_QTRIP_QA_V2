@@ -1,5 +1,6 @@
 package qtriptest.tests;
 
+import qtriptest.DriverSingleton;
 import qtriptest.pages.AdventurePage;
 import qtriptest.pages.HomePage;
 import java.net.MalformedURLException;
@@ -31,13 +32,10 @@ public class testCase_02 {
 	@BeforeClass(enabled = true, alwaysRun = true)
 	public static void createDriver() throws MalformedURLException {
         logStatus("driver", "Initializing driver", "Started");
-		final DesiredCapabilities capabilities = new DesiredCapabilities();
-		capabilities.setBrowserName(BrowserType.CHROME);
-		driver = new RemoteWebDriver(new URL("http://localhost:8082/wd/hub"), capabilities);
-		driver.manage().window().maximize();
+		driver = DriverSingleton.getDriver();
     }
 
-	@Test(description = "For testing user login", enabled = true, priority = 1)
+	@Test(description = "For testing user login", enabled = true, priority = 2)
     public static void TestCase02() throws InterruptedException{
 		SoftAssert sa = new SoftAssert();
 		WebDriverWait wait = new WebDriverWait(driver, 10);

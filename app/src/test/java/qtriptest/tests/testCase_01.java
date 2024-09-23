@@ -20,6 +20,7 @@ import org.testng.annotations.Test;
 import org.testng.asserts.Assertion;
 import org.testng.asserts.SoftAssert;
 import qtriptest.DP;
+import qtriptest.DriverSingleton;
 
 public class testCase_01 {
     static RemoteWebDriver driver;
@@ -34,14 +35,11 @@ public class testCase_01 {
 	@BeforeClass(enabled = true, alwaysRun = true)
 	public static void createDriver() throws MalformedURLException {
         logStatus("driver", "Initializing driver", "Started");
-		final DesiredCapabilities capabilities = new DesiredCapabilities();
-		capabilities.setBrowserName(BrowserType.CHROME);
-		driver = new RemoteWebDriver(new URL("http://localhost:8082/wd/hub"), capabilities);
-		driver.manage().window().maximize();
+		driver = DriverSingleton.getDriver();
     }
 
 
-    @Test(description = "For testing user login", dataProvider = "data-provider", dataProviderClass= DP.class, enabled = false, priority = 1)
+    @Test(description = "For testing user login", dataProvider = "data-provider", dataProviderClass= DP.class, enabled = true, priority = 1)
     public static void TestCase01(String userName, String password) throws InterruptedException{
 		SoftAssert sa = new SoftAssert();
 		WebDriverWait wait = new WebDriverWait(driver, 10);

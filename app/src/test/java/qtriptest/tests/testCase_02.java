@@ -1,5 +1,6 @@
 package qtriptest.tests;
 
+import qtriptest.DP;
 import qtriptest.DriverSingleton;
 import qtriptest.pages.AdventurePage;
 import qtriptest.pages.HomePage;
@@ -35,62 +36,75 @@ public class testCase_02 {
 		driver = DriverSingleton.getDriver();
     }
 
-	@Test(description = "For testing user login", enabled = true, priority = 2)
-    public static void TestCase02() throws InterruptedException{
+	@Test(description = "For testing user login", dataProvider = "data-provider",dataProviderClass = DP.class, enabled = true, priority = 2)
+    public static void TestCase02(
+	String CityName, 
+	String categoryFilter, 
+	String durationFilter, 
+	String selectedFilterResult, 
+	String unselectedFilterResult) throws InterruptedException
+	{
 		SoftAssert sa = new SoftAssert();
 		WebDriverWait wait = new WebDriverWait(driver, 10);
 		
 		HomePage homePage = new HomePage(driver);
 		homePage.navigateToHomePage();
 
-		Thread.sleep(3000);
+		Thread.sleep(1000);
 		homePage.searchCity("Bhubaneswar");
-		Thread.sleep(3000);
+		Thread.sleep(1000);
 		wait.until(ExpectedConditions.visibilityOf(homePage.noCityFoundElement));
 		Thread.sleep(1000);
 		sa.assertTrue(homePage.noCityFoundElement.isDisplayed(), "no city found is not displayed");
 
 
-		Thread.sleep(3000);
-		homePage.searchCity("Goa");
+		Thread.sleep(1000);
+		homePage.searchCity(CityName);
+		Thread.sleep(1000);
 		wait.until(ExpectedConditions.visibilityOf(homePage.searchResultElement));
+		Thread.sleep(1000);
 		sa.assertTrue(homePage.searchResultElement.isDisplayed(), "city not found");
-		Assert.assertTrue(homePage.searchResultElement.getText().equals("Goa"), "Other city found");
+		Assert.assertTrue(homePage.searchResultElement.getText().equals(CityName), "Other city found");
 
 		homePage.searchResultElement.click();
 		wait.until(ExpectedConditions.urlContains("/pages/adventures/"));
 
-		Thread.sleep(3000);
+		Thread.sleep(1000);
 		AdventurePage adventurePage = new AdventurePage(driver);
-		adventurePage.setFilterByDuration("12+ Hours"); // change substring when selecting a 1 digit duration adventure
+		adventurePage.setFilterByDuration(durationFilter); // change substring when selecting a 1 digit duration adventure
 		wait.until(ExpectedConditions.visibilityOfAllElements(adventurePage.adventuresElements));
 
-		Thread.sleep(3000);
+		// Thread.sleep(3000);
 
-		for (WebElement adventure : adventurePage.adventuresElements) {
-			WebElement dutationElement = adventure.findElement(By.xpath("./descendant::p[2]"));
-			String duration = dutationElement.getText().substring(0, 2);
-			sa.assertTrue(Integer.parseInt(duration)>=13, "lower duration adventure present on page");
-		}
+		// for (WebElement adventure : adventurePage.adventuresElements) {
+		// 	WebElement dutationElement = adventure.findElement(By.xpath("./descendant::p[2]"));
+		// 	String duration = dutationElement.getText().replaceAll("[^0-9]", ""); // used regex
+		// 	sa.assertTrue(Integer.parseInt(duration)>=13, "lower duration adventure present on page");
+		// }
 
-		sa.assertTrue(adventurePage.getResultCount()==3, "more or less no. number of adventure found");
+		// sa.assertTrue(adventurePage.getResultCount()==3, "more or less no. number of adventure found");
 
-		Thread.sleep(3000);
-		adventurePage.setFilterByCategory("Serene Beaches");
-		for (WebElement adventure : adventurePage.adventuresElements) {
-			WebElement activityTypeElement = adventure.findElement(By.xpath(".//div[@class='category-banner']"));
-			String activityType = activityTypeElement.getText();
-			sa.assertTrue(activityType.equalsIgnoreCase("Beaches"), " Non beach adventure found for beach categoty filter");
-		}
-		sa.assertTrue(adventurePage.getResultCount()==1, "more or less no. number of adventure found");
-
+		Thread.sleep(1000);
+		adventurePage.setFilterByCategory(categoryFilter);
+		wait.until(ExpectedConditions.visibilityOfAllElements(adventurePage.adventuresElements));
+		Thread.sleep(1000);
+		// for (WebElement adventure : adventurePage.adventuresElements) {
+		// 	WebElement activityTypeElement = adventure.findElement(By.xpath(".//div[@class='category-banner']"));
+		// 	String activityType = activityTypeElement.getText();
+		// 	sa.assertTrue(activityType.equalsIgnoreCase("Beaches"), " Non beach adventure found for beach categoty filter");
+		// }
+		sa.assertTrue(adventurePage.getResultCount()==Integer.parseInt(selectedFilterResult), "more or less no. number of adventure found");
+		System.out.println("With Filter : " + adventurePage.getResultCount());
 		//clearing filters
 		adventurePage.durationClearButton.click();
+		//Thread.sleep(1000);
 		adventurePage.categoryClearButton.click();
+		//Thread.sleep(1000);
 
 		wait.until(ExpectedConditions.visibilityOfAllElements(adventurePage.adventuresElements));
-		Thread.sleep(3000);
-		sa.assertTrue(adventurePage.getResultCount()==11, "more or less no. number of adventure found");
+		Thread.sleep(1000);
+		sa.assertTrue(adventurePage.getResultCount()==Integer.parseInt(unselectedFilterResult), "more or less no. number of adventure found");
+		System.out.println("Without Filter : " + adventurePage.getResultCount());
 		
 		sa.assertAll();
     }

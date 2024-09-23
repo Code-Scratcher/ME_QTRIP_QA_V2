@@ -27,10 +27,10 @@ public class HomePage {
     WebElement cityInpuElement;
 
     @FindBy(xpath = "//*[@id='results']//*[contains(text(),'No City found')]")
-    WebElement noCityFoundElement; // autocomplete search when no result available
+    public WebElement noCityFoundElement; // autocomplete search when no result available
 
     @FindBy(xpath = "//*[@id='results']//a[contains(text(),'')]")
-    WebElement searchResultElement; // autocomplete search
+    public WebElement searchResultElement; // autocomplete search
 
     @FindBy(xpath = "//div[@class='content text-white']//a")
     List<WebElement> cityDataElement; //all city elements on Page
@@ -58,7 +58,9 @@ public class HomePage {
 
     public Boolean searchCity(String cityName)throws InterruptedException {
         try {
+            cityInpuElement.clear();
             cityInpuElement.sendKeys(cityName);
+            cityInpuElement.click();
             return true; 
         } catch (Exception e) {
             //TODO: handle exception

@@ -21,22 +21,22 @@ public class AdventurePage {
     WebElement durationDropdownElement ;
 
     @FindBy(xpath = "//select[@id='duration-select']//parent::div//*[contains(text(),'Clear')]")
-    WebElement durationClearButton;
+    public WebElement durationClearButton;
     
     @FindBy(xpath = "//select[@id='category-select']")
     WebElement categoryDropdownElement ;
 
     @FindBy(xpath = "//select[@id='category-select']//parent::div//*[contains(text(),'Clear')]")
-    WebElement categoryClearButton;
+    public WebElement categoryClearButton;
 
     @FindBy(id = "search-adventures")
     WebElement searchAdventuresInputElement;
 
     @FindBy(xpath = "//input[@id='search-adventures']//following-sibling::div[contains(text(),'Clear')]")
-    WebElement searchAdventuresClearButtonElement;
+    public WebElement searchAdventuresClearButtonElement;
 
     @FindBy(xpath = "//div[@id='data']//descendant::a")
-    List<WebElement> adventuresElements;
+    public List<WebElement> adventuresElements;
 
     public Boolean setFilterByDuration(String duration) {
         try {

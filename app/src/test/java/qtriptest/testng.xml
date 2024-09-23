@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Test case suite QTrip application">
-    <test name = "Test case verifying functions of QTrip">
+    <test name = "Test case verifying user registration, login, logout">
         <classes>
             <class name="qtriptest.tests.testCase_01"></class>
+        </classes>    
+    </test> 
+    <test name = "Test case verifying search and filter functionality">
+        <classes>
+            <class name="qtriptest.tests.testCase_02"></class>
         </classes>    
     </test> 
 </suite> 

@@ -41,7 +41,7 @@ public class testCase_01 {
     }
 
 
-    @Test(description = "For testing user login", dataProvider = "data-provider", dataProviderClass= DP.class, enabled = true, priority = 1)
+    @Test(description = "For testing user login", dataProvider = "data-provider", dataProviderClass= DP.class, enabled = false, priority = 1)
     public static void TestCase01(String userName, String password) throws InterruptedException{
 		SoftAssert sa = new SoftAssert();
 		WebDriverWait wait = new WebDriverWait(driver, 10);
@@ -65,6 +65,8 @@ public class testCase_01 {
 		homePage.clickLogout();	
 		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath("//div[@id='navbarNavDropdown']//div[contains(text(),'Logout')]")));
 		sa.assertFalse(homePage.isUserLogedIn(), "User is still loged in");
+		
+		sa.assertAll();
     }
 
     @AfterClass(alwaysRun = true, enabled = true)

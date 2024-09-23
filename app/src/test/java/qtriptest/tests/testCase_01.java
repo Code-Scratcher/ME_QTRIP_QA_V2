@@ -67,11 +67,11 @@ public class testCase_01 {
 		sa.assertAll();
     }
 
-    @AfterClass(alwaysRun = true, enabled = true)
-	public void closeDriver() {
-		System.out.println("Quit Driver");
-			driver.close();
-            driver.quit();
-    }
+    // @AfterClass(alwaysRun = true, enabled = true)
+	// public void closeDriver() {
+	// 	System.out.println("Quit Driver");
+	// 		driver.close();
+    //         ///driver.quit();
+    // }
 
 }

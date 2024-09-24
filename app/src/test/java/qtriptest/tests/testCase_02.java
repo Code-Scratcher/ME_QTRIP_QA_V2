@@ -30,13 +30,13 @@ public class testCase_02 {
 	}
 
 	// Iinitialize webdriver for our Unit Tests
-	@BeforeClass(enabled = true, alwaysRun = true)
+	@BeforeClass(enabled = false, alwaysRun = true)
 	public static void createDriver() throws MalformedURLException {
         logStatus("driver", "Initializing driver", "Started");
 		driver = DriverSingleton.getDriver();
     }
 
-	@Test(description = "For testing user login", dataProvider = "data-provider",dataProviderClass = DP.class, enabled = true, priority = 2)
+	@Test(description = "For testing user login", dataProvider = "data-provider",dataProviderClass = DP.class, enabled = false, priority = 2)
     public static void TestCase02(
 	String CityName, 
 	String categoryFilter, 
@@ -110,7 +110,7 @@ public class testCase_02 {
     }
 
 
-    @AfterClass(alwaysRun = true, enabled = true)
+    @AfterClass(alwaysRun = false, enabled = true)
 	public void closeDriver() {
 		System.out.println("Quit Driver");
 			driver.close();

@@ -11,4 +11,9 @@
             <class name="qtriptest.tests.testCase_02"></class>
         </classes>    
     </test> 
+    <test name = "Test case verifying adventure booking and cancellation functionality">
+        <classes>
+            <class name="qtriptest.tests.testCase_03"></class>
+        </classes>    
+    </test> 
 </suite> 

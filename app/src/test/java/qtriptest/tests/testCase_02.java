@@ -110,7 +110,7 @@ public class testCase_02 {
     }
 
 
-    @AfterClass(alwaysRun = false, enabled = true)
+    @AfterClass(alwaysRun = false, enabled = false)
 	public void closeDriver() {
 		System.out.println("Quit Driver");
 			driver.close();

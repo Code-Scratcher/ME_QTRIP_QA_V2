@@ -32,7 +32,7 @@ public class testCase_03 {
 	}
 
 	// Iinitialize webdriver for our Unit Tests
-	@BeforeClass(enabled = true, alwaysRun = false)
+	@BeforeClass(enabled = true, alwaysRun = true)
 	public static void createDriver() throws MalformedURLException {
         logStatus("driver", "Initializing driver", "Started");
 		driver = DriverSingleton.getDriver();
@@ -50,16 +50,20 @@ public class testCase_03 {
 		RegisterPage registerPage = new RegisterPage(driver);
 		registerPage.registerUser("username@123", "password", true);
 
+		Thread.sleep(1000);
+
 		LoginPage loginPage = new LoginPage(driver);
 		loginPage.performLogin(registerPage.lastGeneratedUsername, "password");
 
+		Thread.sleep(1000);
+		
 		homePage.searchCity("Bengaluru");
 		Thread.sleep(3000);
 		Assert.assertEquals(homePage.searchResultElement.getText(), "Bengaluru", "Other city found");
 		homePage.searchResultElement.click();
 		wait.until(ExpectedConditions.urlContains("/pages/adventures/"));
 
-		Thread.sleep(1000);
+		Thread.sleep(3000);
 
 
 
@@ -115,7 +119,7 @@ public class testCase_03 {
     }
 
 
-    @AfterClass(alwaysRun = true, enabled = false)
+    @AfterClass(alwaysRun = true, enabled = true)
 	public void closeDriver() {
 		System.out.println("Quit Driver");
 			driver.close();

@@ -20,7 +20,7 @@ public class HistoryPage {
     @FindBy(xpath = "//tbody/tr")
     List<WebElement> reservationDetailsElements;
 
-    public void getReservations(){
+    public String getReservations(String guestbookingName){
         try {
             for(WebElement reservationDetailsElement : reservationDetailsElements){
                 String transactionID = reservationDetailsElement.findElement(By.xpath("./th")).getText();

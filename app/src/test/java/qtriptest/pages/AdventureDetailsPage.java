@@ -10,7 +10,7 @@ import org.openqa.selenium.support.pagefactory.AjaxElementLocatorFactory;
 public class AdventureDetailsPage {
     RemoteWebDriver driver = null;
 
-    public AdventureDetailsPage() {
+    public AdventureDetailsPage(RemoteWebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(new AjaxElementLocatorFactory(driver, 10), this);
     }
@@ -26,6 +26,9 @@ public class AdventureDetailsPage {
 
     @FindBy(className = "reserve-button")
     WebElement reserveButtonElement;
+
+    @FindBy(xpath = "//*[@class='nav-link' and text()='Reservations']")
+    WebElement reservationsNavUrl;
 
     public void bookAdventure(String name, String date, int person) {
         nameInputElement.clear();
@@ -50,6 +53,15 @@ public class AdventureDetailsPage {
             //TODO: handle exception
             System.err.println(e);
             return false;
+        }
+    }
+
+    public void clickReservations() {
+        try {
+            reservationsNavUrl.click();
+        } catch (Exception e) {
+            //TODO: handle exception
+            System.err.println(e);
         }
     }
 }

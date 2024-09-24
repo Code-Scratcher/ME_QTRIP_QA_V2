@@ -2,7 +2,9 @@ package qtriptest.tests;
 
 import qtriptest.DP;
 import qtriptest.DriverSingleton;
+import qtriptest.pages.AdventureDetailsPage;
 import qtriptest.pages.AdventurePage;
+import qtriptest.pages.HistoryPage;
 import qtriptest.pages.HomePage;
 import qtriptest.pages.LoginPage;
 import qtriptest.pages.RegisterPage;
@@ -65,33 +67,33 @@ public class testCase_03 {
 
 		Thread.sleep(3000);
 
+		AdventurePage adventurePage = new AdventurePage(driver);
+		adventurePage.selectAdventure("Niaboytown");
 
+		Thread.sleep(3000);
 
-		// Thread.sleep(1000);
-		// homePage.searchCity(CityName);
-		// Thread.sleep(1000);
-		// wait.until(ExpectedConditions.visibilityOf(homePage.searchResultElement));
-		// Thread.sleep(1000);
-		// sa.assertTrue(homePage.searchResultElement.isDisplayed(), "city not found");
-		// Assert.assertTrue(homePage.searchResultElement.getText().equals(CityName), "Other city found");
+		AdventureDetailsPage adventureDetailsPage = new AdventureDetailsPage(driver);
+		adventureDetailsPage.bookAdventure("Silvester Stallone", "10-12-2024", 3);
+		wait.until(ExpectedConditions.or(
+			ExpectedConditions.alertIsPresent()
+			,ExpectedConditions.presenceOfElementLocated(By.id("reserved-banner"))));
 
-		// homePage.searchResultElement.click();
-		// wait.until(ExpectedConditions.urlContains("/pages/adventures/"));
+			
+		Thread.sleep(1000);
+		Assert.assertTrue(adventureDetailsPage.isBoookingSuccessful(), "Booking not successful");
 
-		// Thread.sleep(1000);
-		// AdventurePage adventurePage = new AdventurePage(driver);
-		// adventurePage.setFilterByDuration(durationFilter); // change substring when selecting a 1 digit duration adventure
-		// wait.until(ExpectedConditions.visibilityOfAllElements(adventurePage.adventuresElements));
+		adventureDetailsPage.clickReservations();
 
-		// // Thread.sleep(3000);
+		Thread.sleep(3000);
+		HistoryPage historyPage = new HistoryPage(driver);
+		historyPage.getReservations();
 
-		// // for (WebElement adventure : adventurePage.adventuresElements) {
-		// // 	WebElement dutationElement = adventure.findElement(By.xpath("./descendant::p[2]"));
-		// // 	String duration = dutationElement.getText().replaceAll("[^0-9]", ""); // used regex
-		// // 	sa.assertTrue(Integer.parseInt(duration)>=13, "lower duration adventure present on page");
-		// // }
+		historyPage.cancelReservation("4b218cfac8235bf7");
 
-		// // sa.assertTrue(adventurePage.getResultCount()==3, "more or less no. number of adventure found");
+		driver.get(driver.getCurrentUrl()); // page refreshed
+
+		
+
 
 		// Thread.sleep(1000);
 		// adventurePage.setFilterByCategory(categoryFilter);

@@ -40,8 +40,8 @@ public class testCase_03 {
 		driver = DriverSingleton.getDriver();
     }
 
-	@Test(description = "For testing booking and cancellation", enabled = true, priority = 2)
-    public static void testCase03() throws InterruptedException
+	@Test(description = "For testing booking and cancellation", dataProvider = "data-provider", dataProviderClass = DP.class, enabled = true, priority = 2)
+    public static void testCase03(String userName, String password, String searchCity, String adventureName, String guestName, String date, String count) throws InterruptedException
 	{
 		SoftAssert sa = new SoftAssert();
 		WebDriverWait wait = new WebDriverWait(driver, 10);
@@ -50,33 +50,33 @@ public class testCase_03 {
 		homePage.navigateToHomePage();
 
 		RegisterPage registerPage = new RegisterPage(driver);
-		registerPage.registerUser("username@123", "password", true);
+		registerPage.registerUser(userName, password, true);
 		wait.until(ExpectedConditions.urlToBe("https://qtripdynamic-qa-frontend.vercel.app/pages/login"));
 		sa.assertTrue(driver.getCurrentUrl().equals("https://qtripdynamic-qa-frontend.vercel.app/pages/login"), "NOT redirected to login page");
 
 		Thread.sleep(1000);
 		LoginPage loginPage = new LoginPage(driver);
-		loginPage.performLogin(registerPage.lastGeneratedUsername, "password");
+		loginPage.performLogin(registerPage.lastGeneratedUsername, password);
 		wait.until(ExpectedConditions.urlToBe("https://qtripdynamic-qa-frontend.vercel.app/"));
 		sa.assertTrue(homePage.isUserLogedIn(), "user not loged in");
 
 		Thread.sleep(1000);
-		homePage.searchCity("Bengaluru");
+		homePage.searchCity(searchCity);
 		Thread.sleep(3000);
 		wait.until(ExpectedConditions.visibilityOf(homePage.searchResultElement));
 		Thread.sleep(1000);
-		Assert.assertEquals(homePage.searchResultElement.getText(), "Bengaluru", "Other city found");
+		Assert.assertEquals(homePage.searchResultElement.getText(), searchCity, "Other city found");
 		homePage.searchResultElement.click();
 		wait.until(ExpectedConditions.urlContains("/pages/adventures/"));
 
 		Thread.sleep(1000);
 		AdventurePage adventurePage = new AdventurePage(driver);
-		adventurePage.selectAdventure("Niaboytown");
+		adventurePage.selectAdventure(adventureName);
 		wait.until(ExpectedConditions.urlContains("/adventures/detail/?adventure"));
 
 		Thread.sleep(1000);
 		AdventureDetailsPage adventureDetailsPage = new AdventureDetailsPage(driver);
-		adventureDetailsPage.bookAdventure("Silvester Stallone", "10-12-2024", 3);
+		adventureDetailsPage.bookAdventure(guestName, date, Integer.parseInt(count));
 		wait.until(ExpectedConditions.or(
 			ExpectedConditions.alertIsPresent()
 			,ExpectedConditions.presenceOfElementLocated(By.id("reserved-banner"))));
@@ -90,7 +90,7 @@ public class testCase_03 {
 
 		Thread.sleep(1000);
 		HistoryPage historyPage = new HistoryPage(driver);
-		String transactionID = historyPage.getReservations("Silvester Stallone");
+		String transactionID = historyPage.getReservations(guestName);
 
 		historyPage.cancelReservation(transactionID);
 		wait.until(ExpectedConditions.invisibilityOfElementWithText(
@@ -100,7 +100,6 @@ public class testCase_03 {
 		driver.get(driver.getCurrentUrl()); // page refreshed
 
 		sa.assertTrue(historyPage.reservationDetailsElements.isEmpty(), "reservation is not cancelled even after cancel click");	
-		System.out.println("content of reservationDetailsElements:" + historyPage.reservationDetailsElements);
 		sa.assertAll();
     }
 

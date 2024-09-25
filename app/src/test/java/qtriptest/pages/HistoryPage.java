@@ -25,9 +25,9 @@ public class HistoryPage {
             String reservationTransactionId = null;
             for(WebElement reservationDetailsElement : reservationDetailsElements){
                 String transactionID = reservationDetailsElement.findElement(By.xpath("./th")).getText();
-                //System.out.println("Transaction Id :" + transactionID);
+                // System.out.println("transactionID (Inside HistorPage.getReservations()) :" + transactionID);
                 String bookingName = reservationDetailsElement.findElement(By.xpath("./td[1]")).getText();
-                //System.out.println("Booking Name :" + bookingName);
+                // System.out.println("bookingName (Inside HistorPage.getReservations()) :" + bookingName); 
                 String Adventure = reservationDetailsElement.findElement(By.xpath("./td[2]")).getText();
                 //System.out.println("Adventure" + Adventure);
                 String persons = reservationDetailsElement.findElement(By.xpath("./td[3]")).getText();
@@ -38,7 +38,7 @@ public class HistoryPage {
                 //System.out.println("Price" + price);
                 String bookingTimeString = reservationDetailsElement.findElement(By.xpath("./td[6]")).getText();
                 //System.out.println("Booking Time" + bookingTimeString);
-                if(bookingName.equals(guestbookingName)){
+                if(bookingName.equalsIgnoreCase(guestbookingName)){
                     reservationTransactionId = transactionID;
                 }
             }

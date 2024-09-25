@@ -18,29 +18,35 @@ public class HistoryPage {
     }
 
     @FindBy(xpath = "//tbody/tr")
-    List<WebElement> reservationDetailsElements;
+    public List<WebElement> reservationDetailsElements;
 
     public String getReservations(String guestbookingName){
         try {
+            String reservationTransactionId = null;
             for(WebElement reservationDetailsElement : reservationDetailsElements){
                 String transactionID = reservationDetailsElement.findElement(By.xpath("./th")).getText();
-                System.out.println("Transaction Id :" + transactionID);
+                //System.out.println("Transaction Id :" + transactionID);
                 String bookingName = reservationDetailsElement.findElement(By.xpath("./td[1]")).getText();
-                System.out.println("Booking Name :" + bookingName);
+                //System.out.println("Booking Name :" + bookingName);
                 String Adventure = reservationDetailsElement.findElement(By.xpath("./td[2]")).getText();
-                System.out.println("Adventure" + Adventure);
+                //System.out.println("Adventure" + Adventure);
                 String persons = reservationDetailsElement.findElement(By.xpath("./td[3]")).getText();
-                System.out.println("Person(s)" + persons);
+                //System.out.println("Person(s)" + persons);
                 String date = reservationDetailsElement.findElement(By.xpath("./td[4]")).getText();
-                System.out.println("Date" + date);
+                //System.out.println("Date" + date);
                 String price = reservationDetailsElement.findElement(By.xpath("./td[5]")).getText();
-                System.out.println("Price" + price);
+                //System.out.println("Price" + price);
                 String bookingTimeString = reservationDetailsElement.findElement(By.xpath("./td[6]")).getText();
-                System.out.println("Booking Time" + bookingTimeString);
+                //System.out.println("Booking Time" + bookingTimeString);
+                if(bookingName.equals(guestbookingName)){
+                    reservationTransactionId = transactionID;
+                }
             }
+            return reservationTransactionId;
         } catch (Exception e) {
             //TODO: handle exception
             System.err.println(e);
+            return "";
         }
     }
 

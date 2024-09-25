@@ -51,27 +51,30 @@ public class testCase_03 {
 
 		RegisterPage registerPage = new RegisterPage(driver);
 		registerPage.registerUser("username@123", "password", true);
+		wait.until(ExpectedConditions.urlToBe("https://qtripdynamic-qa-frontend.vercel.app/pages/login"));
+		sa.assertTrue(driver.getCurrentUrl().equals("https://qtripdynamic-qa-frontend.vercel.app/pages/login"), "NOT redirected to login page");
 
 		Thread.sleep(1000);
-
 		LoginPage loginPage = new LoginPage(driver);
 		loginPage.performLogin(registerPage.lastGeneratedUsername, "password");
+		wait.until(ExpectedConditions.urlToBe("https://qtripdynamic-qa-frontend.vercel.app/"));
+		sa.assertTrue(homePage.isUserLogedIn(), "user not loged in");
 
 		Thread.sleep(1000);
-		
 		homePage.searchCity("Bengaluru");
 		Thread.sleep(3000);
+		wait.until(ExpectedConditions.visibilityOf(homePage.searchResultElement));
+		Thread.sleep(1000);
 		Assert.assertEquals(homePage.searchResultElement.getText(), "Bengaluru", "Other city found");
 		homePage.searchResultElement.click();
 		wait.until(ExpectedConditions.urlContains("/pages/adventures/"));
 
-		Thread.sleep(3000);
-
+		Thread.sleep(1000);
 		AdventurePage adventurePage = new AdventurePage(driver);
 		adventurePage.selectAdventure("Niaboytown");
+		wait.until(ExpectedConditions.urlContains("/adventures/detail/?adventure"));
 
-		Thread.sleep(3000);
-
+		Thread.sleep(1000);
 		AdventureDetailsPage adventureDetailsPage = new AdventureDetailsPage(driver);
 		adventureDetailsPage.bookAdventure("Silvester Stallone", "10-12-2024", 3);
 		wait.until(ExpectedConditions.or(
@@ -83,40 +86,21 @@ public class testCase_03 {
 		Assert.assertTrue(adventureDetailsPage.isBoookingSuccessful(), "Booking not successful");
 
 		adventureDetailsPage.clickReservations();
+		wait.until(ExpectedConditions.urlContains("/reservations/"));
 
-		Thread.sleep(3000);
+		Thread.sleep(1000);
 		HistoryPage historyPage = new HistoryPage(driver);
-		historyPage.getReservations();
+		String transactionID = historyPage.getReservations("Silvester Stallone");
 
-		historyPage.cancelReservation("4b218cfac8235bf7");
+		historyPage.cancelReservation(transactionID);
+		wait.until(ExpectedConditions.invisibilityOfElementWithText(
+			By.xpath("//th[@scope='row']"), transactionID));
 
+		Thread.sleep(1000);
 		driver.get(driver.getCurrentUrl()); // page refreshed
 
-		
-
-
-		// Thread.sleep(1000);
-		// adventurePage.setFilterByCategory(categoryFilter);
-		// wait.until(ExpectedConditions.visibilityOfAllElements(adventurePage.adventuresElements));
-		// Thread.sleep(1000);
-		// // for (WebElement adventure : adventurePage.adventuresElements) {
-		// // 	WebElement activityTypeElement = adventure.findElement(By.xpath(".//div[@class='category-banner']"));
-		// // 	String activityType = activityTypeElement.getText();
-		// // 	sa.assertTrue(activityType.equalsIgnoreCase("Beaches"), " Non beach adventure found for beach categoty filter");
-		// // }
-		// sa.assertTrue(adventurePage.getResultCount()==Integer.parseInt(selectedFilterResult), "more or less no. number of adventure found");
-		// System.out.println("With Filter : " + adventurePage.getResultCount());
-		// //clearing filters
-		// adventurePage.durationClearButton.click();
-		// //Thread.sleep(1000);
-		// adventurePage.categoryClearButton.click();
-		// //Thread.sleep(1000);
-
-		// wait.until(ExpectedConditions.visibilityOfAllElements(adventurePage.adventuresElements));
-		// Thread.sleep(1000);
-		// sa.assertTrue(adventurePage.getResultCount()==Integer.parseInt(unselectedFilterResult), "more or less no. number of adventure found");
-		// System.out.println("Without Filter : " + adventurePage.getResultCount());
-		
+		sa.assertTrue(historyPage.reservationDetailsElements.isEmpty(), "reservation is not cancelled even after cancel click");	
+		System.out.println("content of reservationDetailsElements:" + historyPage.reservationDetailsElements);
 		sa.assertAll();
     }
 

@@ -1,6 +1,7 @@
 package qtriptest.pages;
 
 import java.sql.Date;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.FindBy;
@@ -30,6 +31,9 @@ public class AdventureDetailsPage {
     @FindBy(xpath = "//*[@class='nav-link' and text()='Reservations']")
     WebElement reservationsNavUrl;
 
+    @FindBy(id = "reserved-banner")
+    WebElement reservationSuccessAlertElement;
+
     public void bookAdventure(String name, String date, int person) {
         nameInputElement.clear();
         nameInputElement.sendKeys(name);
@@ -45,10 +49,12 @@ public class AdventureDetailsPage {
 
     public Boolean isBoookingSuccessful() {
         try {
-            if(driver.findElementByClassName("alert alert-success")!= null)
+            if(reservationSuccessAlertElement != null ) { 
                 return true;
-            else 
+            }
+            else {
                 return false;
+            }
         } catch (Exception e) {
             //TODO: handle exception
             System.err.println(e);

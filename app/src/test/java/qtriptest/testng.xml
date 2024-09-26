@@ -16,4 +16,9 @@
             <class name="qtriptest.tests.testCase_03"></class>
         </classes>    
     </test> 
+    <test name = "Test case verifying booking history view functionality">
+        <classes>
+            <class name="qtriptest.tests.testCase_04"></class>
+        </classes>    
+    </test>
 </suite> 

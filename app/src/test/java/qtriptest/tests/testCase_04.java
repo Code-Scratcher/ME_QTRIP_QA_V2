@@ -1,5 +1,6 @@
 package qtriptest.tests;
 
+import net.bytebuddy.agent.builder.AgentBuilder.Default;
 import qtriptest.DP;
 import qtriptest.DriverSingleton;
 import qtriptest.pages.AdventureDetailsPage;
@@ -40,8 +41,8 @@ public class testCase_04 {
 		driver = DriverSingleton.getDriver();
     }
 
-	@Test(description = "For testing booking and cancellation", dataProvider = "data-provider", dataProviderClass = DP.class, enabled = true, priority = 2)
-    public static void testCase04(String userName, String password, String searchCity, String adventureName, String guestName, String date, String count) throws InterruptedException
+	@Test(description = "For testing booking and cancellation", dataProvider = "data-provider", dataProviderClass = DP.class, enabled = true, priority = 3)
+    public static void testCase04(String userName, String password, String dataSet1, String dataSet2, String dataSet3) throws InterruptedException
 	{
 		SoftAssert sa = new SoftAssert();
 		WebDriverWait wait = new WebDriverWait(driver, 10);
@@ -60,51 +61,112 @@ public class testCase_04 {
 		wait.until(ExpectedConditions.urlToBe("https://qtripdynamic-qa-frontend.vercel.app/"));
 		sa.assertTrue(homePage.isUserLogedIn(), "user not loged in");
 
-		Thread.sleep(1000);
-		homePage.searchCity(searchCity);
-		Thread.sleep(3000);
-		wait.until(ExpectedConditions.visibilityOf(homePage.searchResultElement));
-		Thread.sleep(1000);
-		Assert.assertEquals(homePage.searchResultElement.getText(), searchCity, "Other city found");
-		homePage.searchResultElement.click();
-		wait.until(ExpectedConditions.urlContains("/pages/adventures/"));
+		for(int i = 0; i<=2 ; i++){
+			String[] data = null;
+			// implement switch cae or if else of other data sets
+			switch (i) {
+				case 0:
+					data = dataSet1.split(";");
+					break;
 
-		Thread.sleep(1000);
-		AdventurePage adventurePage = new AdventurePage(driver);
-		adventurePage.selectAdventure(adventureName);
-		wait.until(ExpectedConditions.urlContains("/adventures/detail/?adventure"));
+				case 1:
+					data = dataSet2.split(";");
+					break;
 
-		Thread.sleep(1000);
-		AdventureDetailsPage adventureDetailsPage = new AdventureDetailsPage(driver);
-		adventureDetailsPage.bookAdventure(guestName, date, Integer.parseInt(count));
-		wait.until(ExpectedConditions.or(
+				case 2:
+					data = dataSet3.split(";");
+					break;
+
+				default:
+					break;
+			}
+			String cityName = null;
+			String adventureName = null;
+			String guestName = null;
+			String date = null;
+			String count = null;
+			if(data.length == 5) {
+				cityName = data[0];
+				adventureName = data[1];
+				guestName = data[2];
+				date = data[3];
+				count = data[4];
+			}
+
+			Thread.sleep(1000);
+			//homePage.navigateToHomePage();
+			homePage.searchCity(cityName);
+			Thread.sleep(3000);
+			wait.until(ExpectedConditions.visibilityOf(homePage.searchResultElement));
+			Thread.sleep(1000);
+			Assert.assertEquals(homePage.searchResultElement.getText(), cityName, "Other city found");
+			homePage.searchResultElement.click();
+			wait.until(ExpectedConditions.urlContains("/pages/adventures/"));
+
+			Thread.sleep(1000);
+			AdventurePage adventurePage = new AdventurePage(driver);
+			adventurePage.selectAdventure(adventureName);
+			wait.until(ExpectedConditions.urlContains("/adventures/detail/?adventure"));
+
+			Thread.sleep(1000);
+			AdventureDetailsPage adventureDetailsPage = new AdventureDetailsPage(driver);
+			adventureDetailsPage.bookAdventure(guestName, date, Integer.parseInt(count));
+			wait.until(ExpectedConditions.or(
 			ExpectedConditions.alertIsPresent()
 			,ExpectedConditions.presenceOfElementLocated(By.id("reserved-banner"))));
 
 			
-		Thread.sleep(1000);
-		Assert.assertTrue(adventureDetailsPage.isBoookingSuccessful(), "Booking not successful");
+			Thread.sleep(1000);
+			Assert.assertTrue(adventureDetailsPage.isBoookingSuccessful(), "Booking not successful");
 
-		adventureDetailsPage.clickReservations();
-		wait.until(ExpectedConditions.urlContains("/reservations/"));
+		}
 
-		Thread.sleep(1000);
-		HistoryPage historyPage = new HistoryPage(driver);
-		String transactionID = historyPage.getReservations(guestName);
 
-		historyPage.cancelReservation(transactionID);
-		wait.until(ExpectedConditions.invisibilityOfElementWithText(
-			By.xpath("//th[@scope='row']"), transactionID));
+		// Thread.sleep(1000);
+		// homePage.searchCity(searchCity);
+		// Thread.sleep(3000);
+		// wait.until(ExpectedConditions.visibilityOf(homePage.searchResultElement));
+		// Thread.sleep(1000);
+		// Assert.assertEquals(homePage.searchResultElement.getText(), searchCity, "Other city found");
+		// homePage.searchResultElement.click();
+		// wait.until(ExpectedConditions.urlContains("/pages/adventures/"));
 
-		Thread.sleep(1000);
-		driver.get(driver.getCurrentUrl()); // page refreshed
+		// Thread.sleep(1000);
+		// AdventurePage adventurePage = new AdventurePage(driver);
+		// adventurePage.selectAdventure(adventureName);
+		// wait.until(ExpectedConditions.urlContains("/adventures/detail/?adventure"));
 
-		sa.assertTrue(historyPage.reservationDetailsElements.isEmpty(), "reservation is not cancelled even after cancel click");	
+		// Thread.sleep(1000);
+		// AdventureDetailsPage adventureDetailsPage = new AdventureDetailsPage(driver);
+		// adventureDetailsPage.bookAdventure(guestName, date, Integer.parseInt(count));
+		// wait.until(ExpectedConditions.or(
+		// 	ExpectedConditions.alertIsPresent()
+		// 	,ExpectedConditions.presenceOfElementLocated(By.id("reserved-banner"))));
+
+			
+		// Thread.sleep(1000);
+		// Assert.assertTrue(adventureDetailsPage.isBoookingSuccessful(), "Booking not successful");
+
+		// adventureDetailsPage.clickReservations();
+		// wait.until(ExpectedConditions.urlContains("/reservations/"));
+
+		// Thread.sleep(1000);
+		// HistoryPage historyPage = new HistoryPage(driver);
+		// String transactionID = historyPage.getReservations(guestName);
+
+		// historyPage.cancelReservation(transactionID);
+		// wait.until(ExpectedConditions.invisibilityOfElementWithText(
+		// 	By.xpath("//th[@scope='row']"), transactionID));
+
+		// Thread.sleep(1000);
+		// driver.get(driver.getCurrentUrl()); // page refreshed
+
+		// sa.assertTrue(historyPage.reservationDetailsElements.isEmpty(), "reservation is not cancelled even after cancel click");	
 		sa.assertAll();
     }
 
 
-    @AfterClass(alwaysRun = true, enabled = false)
+    @AfterClass(alwaysRun = true, enabled = true)
 	public void closeDriver() {
 		System.out.println("Quit Driver");
 			driver.close();

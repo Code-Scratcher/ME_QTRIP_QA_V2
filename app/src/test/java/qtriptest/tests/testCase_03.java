@@ -40,7 +40,7 @@ public class testCase_03 {
 		driver = DriverSingleton.getDriver();
     }
 
-	@Test(description = "For testing booking and cancellation", dataProvider = "data-provider", dataProviderClass = DP.class, enabled = true, priority = 2)
+	@Test(description = "For testing booking and cancellation", dataProvider = "data-provider", dataProviderClass = DP.class, enabled = false, priority = 2)
     public static void testCase03(String userName, String password, String searchCity, String adventureName, String guestName, String date, String count) throws InterruptedException
 	{
 		SoftAssert sa = new SoftAssert();

@@ -34,13 +34,13 @@ public class testCase_03 {
 	}
 
 	// Iinitialize webdriver for our Unit Tests
-	@BeforeClass(enabled = false, alwaysRun = true)
+	@BeforeClass(enabled = true, alwaysRun = true)
 	public static void createDriver() throws MalformedURLException {
         logStatus("driver", "Initializing driver", "Started");
 		driver = DriverSingleton.getDriver();
     }
 
-	@Test(description = "For testing booking and cancellation", dataProvider = "data-provider", dataProviderClass = DP.class, enabled = false, priority = 2)
+	@Test(description = "For testing booking and cancellation", groups = {"Booking and Cancellation Flow"}, dataProvider = "data-provider", dataProviderClass = DP.class, enabled = true, priority = 3)
     public static void testCase03(String userName, String password, String searchCity, String adventureName, String guestName, String date, String count) throws InterruptedException
 	{
 		SoftAssert sa = new SoftAssert();

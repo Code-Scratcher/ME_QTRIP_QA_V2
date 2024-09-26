@@ -41,7 +41,7 @@ public class testCase_04 {
 		driver = DriverSingleton.getDriver();
     }
 
-	@Test(description = "For testing booking and cancellation", dataProvider = "data-provider", dataProviderClass = DP.class, enabled = true, priority = 3)
+	@Test(description = "For testing booking and cancellation", groups = {"Reliability Flow"}, dataProvider = "data-provider", dataProviderClass = DP.class, enabled = true, priority = 4)
     public static void testCase04(String userName, String password, String dataSet1, String dataSet2, String dataSet3) throws InterruptedException
 	{
 		AdventurePage adventurePage = new AdventurePage(driver);

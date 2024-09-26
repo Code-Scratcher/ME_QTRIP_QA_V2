@@ -32,14 +32,14 @@ public class testCase_01 {
 	}
 
 	// Iinitialize webdriver for our Unit Tests
-	@BeforeClass(enabled = false, alwaysRun = true)
+	@BeforeClass(enabled = true, alwaysRun = true)
 	public static void createDriver() throws MalformedURLException {
         logStatus("driver", "Initializing driver", "Started");
 		driver = DriverSingleton.getDriver();
     }
 
 
-    @Test(description = "For testing user login", dataProvider = "data-provider", dataProviderClass= DP.class, enabled = false, priority = 1)
+    @Test(description = "For testing user login", groups = {"Login Flow"}, dataProvider = "data-provider", dataProviderClass= DP.class, enabled = true, priority = 1)
     public static void TestCase01(String userName, String password) throws InterruptedException{
 		SoftAssert sa = new SoftAssert();
 		WebDriverWait wait = new WebDriverWait(driver, 10);
@@ -67,11 +67,11 @@ public class testCase_01 {
 		sa.assertAll();
     }
 
-    // @AfterClass(alwaysRun = true, enabled = true)
-	// public void closeDriver() {
-	// 	System.out.println("Quit Driver");
-	// 		driver.close();
-    //         ///driver.quit();
-    // }
+    @AfterClass(alwaysRun = true, enabled = false)
+	public void closeDriver() {
+		System.out.println("Quit Driver");
+			driver.close();
+            driver.quit();
+    }
 
 }

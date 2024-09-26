@@ -44,6 +44,10 @@ public class testCase_04 {
 	@Test(description = "For testing booking and cancellation", dataProvider = "data-provider", dataProviderClass = DP.class, enabled = true, priority = 3)
     public static void testCase04(String userName, String password, String dataSet1, String dataSet2, String dataSet3) throws InterruptedException
 	{
+		AdventurePage adventurePage = new AdventurePage(driver);
+		HistoryPage historyPage = new HistoryPage(driver);
+		AdventureDetailsPage adventureDetailsPage = new AdventureDetailsPage(driver);
+		
 		SoftAssert sa = new SoftAssert();
 		WebDriverWait wait = new WebDriverWait(driver, 10);
 		
@@ -94,74 +98,45 @@ public class testCase_04 {
 			}
 
 			Thread.sleep(1000);
-			//homePage.navigateToHomePage();
 			homePage.searchCity(cityName);
 			Thread.sleep(3000);
 			wait.until(ExpectedConditions.visibilityOf(homePage.searchResultElement));
 			Thread.sleep(1000);
 			Assert.assertEquals(homePage.searchResultElement.getText(), cityName, "Other city found");
-			homePage.searchResultElement.click();
-			wait.until(ExpectedConditions.urlContains("/pages/adventures/"));
+
+			homePage.selectCity();
+			wait.until(ExpectedConditions.and(
+				ExpectedConditions.urlContains("/pages/adventures/"),
+				ExpectedConditions.visibilityOfAllElements(adventurePage.adventuresElements)));
+
 
 			Thread.sleep(1000);
-			AdventurePage adventurePage = new AdventurePage(driver);
 			adventurePage.selectAdventure(adventureName);
 			wait.until(ExpectedConditions.urlContains("/adventures/detail/?adventure"));
 
 			Thread.sleep(1000);
-			AdventureDetailsPage adventureDetailsPage = new AdventureDetailsPage(driver);
 			adventureDetailsPage.bookAdventure(guestName, date, Integer.parseInt(count));
 			wait.until(ExpectedConditions.or(
-			ExpectedConditions.alertIsPresent()
-			,ExpectedConditions.presenceOfElementLocated(By.id("reserved-banner"))));
+				ExpectedConditions.alertIsPresent(),
+				ExpectedConditions.presenceOfElementLocated(By.id("reserved-banner"))));
 
 			
 			Thread.sleep(1000);
 			Assert.assertTrue(adventureDetailsPage.isBoookingSuccessful(), "Booking not successful");
+			
+			homePage.navigateToHomePage();
 
 		}
 
+		adventureDetailsPage.clickReservations();
+		wait.until(ExpectedConditions.and(
+			ExpectedConditions.urlContains("/reservations/"),
+			ExpectedConditions.visibilityOfAllElements(historyPage.reservationDetailsElements)));
 
-		// Thread.sleep(1000);
-		// homePage.searchCity(searchCity);
-		// Thread.sleep(3000);
-		// wait.until(ExpectedConditions.visibilityOf(homePage.searchResultElement));
-		// Thread.sleep(1000);
-		// Assert.assertEquals(homePage.searchResultElement.getText(), searchCity, "Other city found");
-		// homePage.searchResultElement.click();
-		// wait.until(ExpectedConditions.urlContains("/pages/adventures/"));
+		Thread.sleep(1000);
 
-		// Thread.sleep(1000);
-		// AdventurePage adventurePage = new AdventurePage(driver);
-		// adventurePage.selectAdventure(adventureName);
-		// wait.until(ExpectedConditions.urlContains("/adventures/detail/?adventure"));
-
-		// Thread.sleep(1000);
-		// AdventureDetailsPage adventureDetailsPage = new AdventureDetailsPage(driver);
-		// adventureDetailsPage.bookAdventure(guestName, date, Integer.parseInt(count));
-		// wait.until(ExpectedConditions.or(
-		// 	ExpectedConditions.alertIsPresent()
-		// 	,ExpectedConditions.presenceOfElementLocated(By.id("reserved-banner"))));
-
-			
-		// Thread.sleep(1000);
-		// Assert.assertTrue(adventureDetailsPage.isBoookingSuccessful(), "Booking not successful");
-
-		// adventureDetailsPage.clickReservations();
-		// wait.until(ExpectedConditions.urlContains("/reservations/"));
-
-		// Thread.sleep(1000);
-		// HistoryPage historyPage = new HistoryPage(driver);
-		// String transactionID = historyPage.getReservations(guestName);
-
-		// historyPage.cancelReservation(transactionID);
-		// wait.until(ExpectedConditions.invisibilityOfElementWithText(
-		// 	By.xpath("//th[@scope='row']"), transactionID));
-
-		// Thread.sleep(1000);
-		// driver.get(driver.getCurrentUrl()); // page refreshed
-
-		// sa.assertTrue(historyPage.reservationDetailsElements.isEmpty(), "reservation is not cancelled even after cancel click");	
+		sa.assertTrue(historyPage.reservationDetailsElements.size()==3, "more than 3 or less than 3 booking are present");
+	
 		sa.assertAll();
     }
 

@@ -1,5 +1,6 @@
 package qtriptest.pages;
 
+import qtriptest.SeleniumWrapper;
 import java.util.UUID;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -36,7 +37,8 @@ public class RegisterPage {
 
     public Boolean registerUser(String username, String password, Boolean makeUserDynamic) throws InterruptedException {
         try {
-            driver.get(registerPageURL);
+            // driver.get(registerPageURL);
+            SeleniumWrapper.navigateToUrl(driver, registerPageURL);
             
             String testDataUserName;
             UUID uuid = UUID.randomUUID();
@@ -47,11 +49,17 @@ public class RegisterPage {
             else
                 testDataUserName = username;
             
-            emailElement.sendKeys(testDataUserName);
-            passwordElement.sendKeys(password);
-            confirmPasswordElement.sendKeys(password);
+            // emailElement.sendKeys(testDataUserName);
+            SeleniumWrapper.sendKeys(emailElement, testDataUserName);
 
-            registerNowButtonElement.click();
+            // passwordElement.sendKeys(password);
+            SeleniumWrapper.sendKeys(passwordElement, password);
+
+            // confirmPasswordElement.sendKeys(password);
+            SeleniumWrapper.sendKeys(confirmPasswordElement, password);
+
+            // registerNowButtonElement.click();
+            SeleniumWrapper.click(registerNowButtonElement, driver);
 
             WebDriverWait wait = new WebDriverWait(driver, 10);
             if(makeUserDynamic){

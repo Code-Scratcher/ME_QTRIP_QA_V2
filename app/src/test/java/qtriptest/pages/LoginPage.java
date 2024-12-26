@@ -1,5 +1,6 @@
 package qtriptest.pages;
 
+import qtriptest.SeleniumWrapper;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.RemoteWebDriver;
@@ -29,9 +30,10 @@ public class LoginPage {
     
     public Boolean navigateToLoginPage() throws InterruptedException {
         try {
-            if(!this.driver.getCurrentUrl().equals(loginPageURL)) {
-                this.driver.get(loginPageURL);
-            }
+            // if(!this.driver.getCurrentUrl().equals(loginPageURL)) {
+            //     this.driver.get(loginPageURL);
+            // }
+            SeleniumWrapper.navigateToUrl(driver, loginPageURL);
             return true;
         } catch (Exception e) {
             //TODO: handle exception
@@ -42,9 +44,14 @@ public class LoginPage {
 
     public Boolean performLogin(String userName, String password) throws InterruptedException {
         try {
-            userNameInpuElement.sendKeys(userName);
-            passwordInpuElement.sendKeys(password);
-            loginButtonElement.click();
+            // userNameInpuElement.sendKeys(userName);
+            SeleniumWrapper.sendKeys(userNameInpuElement, userName);
+
+            // passwordInpuElement.sendKeys(password);
+            SeleniumWrapper.sendKeys(passwordInpuElement, password);
+
+            // loginButtonElement.click();
+            SeleniumWrapper.click(loginButtonElement, driver);
 
             // WebDriverWait wait = new WebDriverWait(driver, 10);
             // wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[@id='navbarNavDropdown']//div[text()='Logout']")));

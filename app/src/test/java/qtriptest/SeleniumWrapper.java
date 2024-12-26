@@ -11,10 +11,12 @@ public class SeleniumWrapper {
     // click
     public static boolean click(WebElement clickableElement, RemoteWebDriver driver) {
         try {
-            if (clickableElement != null) {
-                JavascriptExecutor js = (JavascriptExecutor) driver;
-                js.executeScript("arguments[0].scrollIntoView()", clickableElement);
+            if (clickableElement == null) {
+                return false;
             }
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript("arguments[0].scrollIntoView()", clickableElement);
+            clickableElement.click();
             return true;
         } catch (Exception e) {
             //TODO: handle exception

@@ -53,8 +53,10 @@ public class HomePage {
     WebElement logoutElement;
 
     public Boolean navigateToHomePage()throws InterruptedException {
-            driver.get(this.homePageURL);
-            return true;
+        SeleniumWrapper.navigateToUrl(driver, this.homePageURL);
+        return true;
+        // driver.get(this.homePageURL);
+        // return true;
     }
 
     public Boolean searchCity(String cityName)throws InterruptedException {
@@ -62,10 +64,8 @@ public class HomePage {
             // cityInpuElement.clear();
             // cityInpuElement.sendKeys(cityName);
             // cityInpuElement.click();
-            // return true; 
-            WebElement cityInputTextBox = cityInpuElement;
-            SeleniumWrapper.sendKeys(cityInputTextBox, cityName);
-            return true;
+            SeleniumWrapper.sendKeys(cityInpuElement, cityName);
+            return true; 
             
         } catch (Exception e) {
             //TODO: handle exception
@@ -81,7 +81,8 @@ public class HomePage {
                 if(city.findElement(By.xpath(".//div[@class='tile-text text-center']/h5"))
                 .getText().contains(cityName))
                 {
-                    city.click();
+                    // city.click();
+                    SeleniumWrapper.click(city, driver);
                     return true;
                 }
             }
@@ -97,7 +98,8 @@ public class HomePage {
     public Boolean selectCity() throws InterruptedException {
         try {
             if(!searchResultElement.getText().trim().equals("No City found")){
-                searchResultElement.click();
+                // searchResultElement.click();
+                SeleniumWrapper.click(searchResultElement, driver);
                 return true;
             }
             return false;
@@ -128,7 +130,8 @@ public class HomePage {
 
     public Boolean clickReservation() throws InterruptedException {
         try {
-            reservationsElement.click();
+            // reservationsElement.click();
+            SeleniumWrapper.click(reservationsElement, driver);
             return true;
         } catch (Exception e) {
             //TODO: handle exception
@@ -139,7 +142,8 @@ public class HomePage {
 
     public Boolean clickLogout() throws InterruptedException {
         try {
-            logoutElement.click();
+            // logoutElement.click();
+            SeleniumWrapper.click(logoutElement, driver);
             return true;
         } catch (Exception e) {
             //TODO: handle exception
@@ -150,7 +154,8 @@ public class HomePage {
 
     public Boolean cickHome() throws InterruptedException {
         try {
-            homeURLElement.click();
+            // homeURLElement.click();
+            SeleniumWrapper.click(homeURLElement, driver);
             return true;
         } catch (Exception e) {
             //TODO: handle exception
@@ -161,7 +166,8 @@ public class HomePage {
 
     public Boolean cickRegister() throws InterruptedException {
         try {
-            registerButtonElement.click();
+            // registerButtonElement.click();
+            SeleniumWrapper.click(registerButtonElement, driver);
             return true;
         } catch (Exception e) {
             //TODO: handle exception
@@ -172,7 +178,8 @@ public class HomePage {
 
     public Boolean cickLogin() throws InterruptedException {
         try {
-            loginButtonElement.click();
+            // loginButtonElement.click();
+            SeleniumWrapper.click(loginButtonElement, driver);
             return true;
         } catch (Exception e) {
             //TODO: handle exception

@@ -29,14 +29,16 @@ public class SeleniumWrapper {
             return true;
         } catch (Exception e) {
             //TODO: handle exception
-            System.out.println(e);
+            //System.out.println(e);
             return false;
         }
     }
     //navigateToUrl
     public static boolean navigateToUrl(RemoteWebDriver driver, String url) {
         try {
-            driver.get(url);
+            if(!driver.getCurrentUrl().equalsIgnoreCase(url)) {
+                driver.get(url);
+            }
             return true;
         } catch (Exception e) {
             //TODO: handle exception

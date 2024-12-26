@@ -7,6 +7,7 @@ import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.pagefactory.AjaxElementLocatorFactory;
+import qtriptest.SeleniumWrapper;
 
 public class AdventureDetailsPage {
     RemoteWebDriver driver = null;
@@ -35,16 +36,20 @@ public class AdventureDetailsPage {
     WebElement reservationSuccessAlertElement;
 
     public void bookAdventure(String name, String date, int person) {
-        nameInputElement.clear();
-        nameInputElement.sendKeys(name);
+        // nameInputElement.clear();
+        // nameInputElement.sendKeys(name);
+        SeleniumWrapper.sendKeys(nameInputElement, name);
 
-        dateInputElement.clear();
-        dateInputElement.sendKeys(date);
+        // dateInputElement.clear();
+        // dateInputElement.sendKeys(date);
+        SeleniumWrapper.sendKeys(dateInputElement, date);
 
-        presonInputElement.clear();
-        presonInputElement.sendKeys(String.valueOf(person));
+        // presonInputElement.clear();
+        // presonInputElement.sendKeys(String.valueOf(person));
+        SeleniumWrapper.sendKeys(presonInputElement, String.valueOf(person));
 
-        reserveButtonElement.click();
+        // reserveButtonElement.click();
+        SeleniumWrapper.click(reserveButtonElement,driver);
     }
 
     public Boolean isBoookingSuccessful() {
@@ -64,7 +69,8 @@ public class AdventureDetailsPage {
 
     public void clickReservations() {
         try {
-            reservationsNavUrl.click();
+            // reservationsNavUrl.click();
+            SeleniumWrapper.click(reservationsNavUrl, driver);
         } catch (Exception e) {
             //TODO: handle exception
             System.err.println(e);

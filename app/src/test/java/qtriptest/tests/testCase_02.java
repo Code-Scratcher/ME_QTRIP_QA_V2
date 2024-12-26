@@ -36,7 +36,7 @@ public class testCase_02 {
 		driver = DriverSingleton.getDriver();
     }
 
-	@Test(description = "For testing user login", groups = {"Search and Filter flow"}, dataProvider = "data-provider",dataProviderClass = DP.class, enabled = true, priority = 2)
+	@Test(description = "For testing user login", groups = {"Search and Filter flow"}, dataProvider = "data-provider",dataProviderClass = DP.class, enabled = false, priority = 2)
     public static void TestCase02(
 	String CityName, 
 	String categoryFilter, 

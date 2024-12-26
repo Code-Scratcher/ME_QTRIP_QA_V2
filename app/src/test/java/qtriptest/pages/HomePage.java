@@ -1,5 +1,6 @@
 package qtriptest.pages;
 
+import qtriptest.SeleniumWrapper;
 import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -58,10 +59,14 @@ public class HomePage {
 
     public Boolean searchCity(String cityName)throws InterruptedException {
         try {
-            cityInpuElement.clear();
-            cityInpuElement.sendKeys(cityName);
-            cityInpuElement.click();
-            return true; 
+            // cityInpuElement.clear();
+            // cityInpuElement.sendKeys(cityName);
+            // cityInpuElement.click();
+            // return true; 
+            WebElement cityInputTextBox = cityInpuElement;
+            SeleniumWrapper.sendKeys(cityInputTextBox, cityName);
+            return true;
+            
         } catch (Exception e) {
             //TODO: handle exception
             System.err.println(e);

@@ -196,7 +196,8 @@ public class HomePage {
                 return false;
         } catch (Exception e) {
             //TODO: handle exception
-            System.err.println(e);
+            //System.err.println(e);
+            System.out.println("Exception as logoutElement is not present in DOM");
             return false;
         }
     }

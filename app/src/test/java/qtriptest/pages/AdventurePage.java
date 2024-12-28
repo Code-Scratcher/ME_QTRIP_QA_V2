@@ -1,5 +1,6 @@
 package qtriptest.pages;
 
+import qtriptest.SeleniumWrapper;
 import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -122,7 +123,8 @@ public class AdventurePage {
                 if(adventuresElement.findElement(By.xpath("./descendant::*[@class='text-left'][1]"))
                 .getText()
                 .equals(adventureName)){
-                    adventuresElement.click();
+                    // adventuresElement.click();
+                    SeleniumWrapper.click(adventuresElement, driver);
                     Thread.sleep(1000);
                     break;
                 }

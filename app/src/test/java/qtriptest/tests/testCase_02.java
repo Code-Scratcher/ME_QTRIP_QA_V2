@@ -2,6 +2,7 @@ package qtriptest.tests;
 
 import qtriptest.DP;
 import qtriptest.DriverSingleton;
+import qtriptest.SeleniumWrapper;
 import qtriptest.pages.AdventurePage;
 import qtriptest.pages.HomePage;
 import java.net.MalformedURLException;
@@ -36,7 +37,7 @@ public class testCase_02 {
 		driver = DriverSingleton.getDriver();
     }
 
-	@Test(description = "For testing user login", groups = {"Search and Filter flow"}, dataProvider = "data-provider",dataProviderClass = DP.class, enabled = false, priority = 2)
+	@Test(description = "For testing user login", groups = {"Search and Filter flow"}, dataProvider = "data-provider",dataProviderClass = DP.class, enabled = true, priority = 2)
     public static void TestCase02(
 	String CityName, 
 	String categoryFilter, 
@@ -96,9 +97,11 @@ public class testCase_02 {
 		sa.assertTrue(adventurePage.getResultCount()==Integer.parseInt(selectedFilterResult), "more or less no. number of adventure found");
 		System.out.println("With Filter : " + adventurePage.getResultCount());
 		//clearing filters
-		adventurePage.durationClearButton.click();
+		// adventurePage.durationClearButton.click();
+		SeleniumWrapper.click(adventurePage.durationClearButton, driver);
 		//Thread.sleep(1000);
-		adventurePage.categoryClearButton.click();
+		// adventurePage.categoryClearButton.click();
+		SeleniumWrapper.click(adventurePage.categoryClearButton, driver);
 		//Thread.sleep(1000);
 
 		wait.until(ExpectedConditions.visibilityOfAllElements(adventurePage.adventuresElements));

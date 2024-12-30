@@ -48,9 +48,9 @@ public class SeleniumWrapper {
         }  
     }
     //findElementWithRetry
-    public static WebElement findElementWithRetry(By locator, RemoteWebDriver driver) throws InterruptedException {
+    public static WebElement findElementWithRetry(By locator,int maxTries ,RemoteWebDriver driver) throws InterruptedException {
         int retryCount=0;
-        int maxTries = 3;
+        //int maxTries = 3;
         while(retryCount<maxTries) {
             try {
                 return driver.findElement(locator);

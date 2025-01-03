@@ -14,7 +14,7 @@ public class ReportSingleton {
         // making constructor private
     }
 
-    public static ExtentReports getExtentReport() throws IOException {
+    public static void getExtentReport() throws IOException {
         if(report == null) {
             ExtentSparkReporter sparkReporter = new ExtentSparkReporter(System.getProperty("user.dir")
             +"/test_output/ExtentReport/"
@@ -25,9 +25,6 @@ public class ReportSingleton {
 
             report = new ExtentReports();
             report.attachReporter(sparkReporter);
-            report.createTest("TestName").pass("Test Passed");
-            // report.createTest("TestName").pass("Test Passed");
         }
-        return report;
     }
 }

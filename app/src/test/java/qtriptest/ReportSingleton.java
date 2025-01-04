@@ -2,19 +2,18 @@ package qtriptest;
 
 import java.io.IOException;
 import com.aventstack.extentreports.ExtentReports;
-import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 
 public class ReportSingleton {
     
     private static ExtentReports report = null;
-    static ExtentTest test;
+    //static ExtentTest test;
 
     private ReportSingleton() {
         // making constructor private
     }
 
-    public static void getExtentReport() throws IOException {
+    public static ExtentReports getExtentReport() throws IOException {
         if(report == null) {
             ExtentSparkReporter sparkReporter = new ExtentSparkReporter(System.getProperty("user.dir")
             +"/test_output/ExtentReport/"
@@ -25,6 +24,9 @@ public class ReportSingleton {
 
             report = new ExtentReports();
             report.attachReporter(sparkReporter);
+
+            // test = report.createTest("Qkart-TestCase01", "Login and registration");
         }
+        return report;
     }
 }

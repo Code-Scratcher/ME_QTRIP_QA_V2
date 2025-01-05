@@ -2,12 +2,17 @@ package qtriptest.tests;
 
 import qtriptest.DP;
 import qtriptest.DriverSingleton;
+import qtriptest.ReportSingleton;
 import qtriptest.SeleniumWrapper;
 import qtriptest.pages.AdventurePage;
 import qtriptest.pages.HomePage;
+import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
 import javax.naming.directory.SearchResult;
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.BrowserType;
@@ -23,6 +28,7 @@ import org.testng.asserts.SoftAssert;
 
 public class testCase_02 {
     static RemoteWebDriver driver;
+	static ExtentReports report;
 
 	// Method to help us log our Unit Tests
 	public static void logStatus(String type, String message, String status) {
@@ -32,12 +38,13 @@ public class testCase_02 {
 
 	// Iinitialize webdriver for our Unit Tests
 	@BeforeClass(enabled = true, alwaysRun = true)
-	public static void createDriver() throws MalformedURLException {
+	public static void createDriver() throws IOException {
         logStatus("driver", "Initializing driver", "Started");
 		driver = DriverSingleton.getDriver();
+		report = ReportSingleton.getExtentReport();
     }
 
-	@Test(description = "For testing user login", groups = {"Search and Filter flow"}, dataProvider = "data-provider",dataProviderClass = DP.class, enabled = true, priority = 2)
+	@Test(description = "For testing Search and filter functionality", groups = {"Search and Filter flow"}, dataProvider = "data-provider",dataProviderClass = DP.class, enabled = true, priority = 2)
     public static void TestCase02(
 	String CityName, 
 	String categoryFilter, 
@@ -45,6 +52,8 @@ public class testCase_02 {
 	String selectedFilterResult, 
 	String unselectedFilterResult) throws InterruptedException
 	{
+		ExtentTest test = report.createTest("TestCase02-Qtrip","For testing Search and filter functionality");
+		
 		SoftAssert sa = new SoftAssert();
 		WebDriverWait wait = new WebDriverWait(driver, 10);
 		
@@ -57,6 +66,12 @@ public class testCase_02 {
 		wait.until(ExpectedConditions.visibilityOf(homePage.noCityFoundElement));
 		Thread.sleep(1000);
 		sa.assertTrue(homePage.noCityFoundElement.isDisplayed(), "no city found is not displayed");
+		if(homePage.noCityFoundElement.isDisplayed()){
+			test.log(Status.PASS, "Test Passed : "+"\"no city found\" is displayed");
+		}
+		else{
+			test.log(Status.FAIL,"Test Failed : "+"\"no city found\" is not displayed");
+		}
 
 
 		Thread.sleep(1000);
@@ -66,6 +81,12 @@ public class testCase_02 {
 		Thread.sleep(1000);
 		sa.assertTrue(homePage.searchResultElement.isDisplayed(), "city not found");
 		Assert.assertTrue(homePage.searchResultElement.getText().equals(CityName), "Other city found");
+		if(homePage.searchResultElement.getText().equals(CityName)){
+			test.log(Status.PASS, "Test Passed : "+" Correct city is displayed");
+		}
+		else{
+			test.log(Status.FAIL,"Test Failed : "+"other city or no city name is not displayed");
+		}
 
 		homePage.searchResultElement.click();
 		wait.until(ExpectedConditions.urlContains("/pages/adventures/"));
@@ -95,6 +116,12 @@ public class testCase_02 {
 		// 	sa.assertTrue(activityType.equalsIgnoreCase("Beaches"), " Non beach adventure found for beach categoty filter");
 		// }
 		sa.assertTrue(adventurePage.getResultCount()==Integer.parseInt(selectedFilterResult), "more or less no. number of adventure found");
+		if(adventurePage.getResultCount()==Integer.parseInt(selectedFilterResult)){
+			test.log(Status.PASS, "Test Passed : "+" Correct number of adventure found");
+		}
+		else{
+			test.log(Status.FAIL,"Test Failed : "+"more or less no. number of adventure found");
+		}
 		System.out.println("With Filter : " + adventurePage.getResultCount());
 		//clearing filters
 		// adventurePage.durationClearButton.click();
@@ -107,6 +134,12 @@ public class testCase_02 {
 		wait.until(ExpectedConditions.visibilityOfAllElements(adventurePage.adventuresElements));
 		Thread.sleep(1000);
 		sa.assertTrue(adventurePage.getResultCount()==Integer.parseInt(unselectedFilterResult), "more or less no. number of adventure found");
+		if(adventurePage.getResultCount()==Integer.parseInt(unselectedFilterResult)){
+			test.log(Status.PASS, "Test Passed : "+" Correct no. of adventure found");
+		}
+		else{
+			test.log(Status.FAIL,"Test Failed : "+"more or less no. number of adventure found");
+		}
 		System.out.println("Without Filter : " + adventurePage.getResultCount());
 		
 		sa.assertAll();
@@ -115,6 +148,7 @@ public class testCase_02 {
 
     @AfterClass(alwaysRun = true, enabled = false)
 	public void closeDriver() {
+		report.flush();
 		System.out.println("Quit Driver");
 			driver.close();
             driver.quit();

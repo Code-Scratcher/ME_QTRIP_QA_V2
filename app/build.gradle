@@ -31,6 +31,7 @@ dependencies {
     // https://mvnrepository.com/artifact/com.aventstack/extentreports
     implementation group: 'com.aventstack', name: 'extentreports', version: '5.1.2'
 
+
 }
 
 // Additional config for Crio workspace

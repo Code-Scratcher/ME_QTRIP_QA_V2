@@ -105,9 +105,11 @@ public class testCase_01 {
 
     @AfterClass(alwaysRun = true, enabled = false)
 	public void closeDriver() {
+		report.flush();
+
 		System.out.println("Quit Driver");
-			driver.close();
-            driver.quit();
+		driver.close();
+		driver.quit();
     }
 
 }

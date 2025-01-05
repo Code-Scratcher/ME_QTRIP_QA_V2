@@ -2,15 +2,20 @@ package qtriptest.tests;
 
 import qtriptest.DP;
 import qtriptest.DriverSingleton;
+import qtriptest.ReportSingleton;
 import qtriptest.pages.AdventureDetailsPage;
 import qtriptest.pages.AdventurePage;
 import qtriptest.pages.HistoryPage;
 import qtriptest.pages.HomePage;
 import qtriptest.pages.LoginPage;
 import qtriptest.pages.RegisterPage;
+import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
 import javax.naming.directory.SearchResult;
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.BrowserType;
@@ -26,6 +31,7 @@ import org.testng.asserts.SoftAssert;
 
 public class testCase_03 {
     static RemoteWebDriver driver;
+	static ExtentReports report;
 
 	// Method to help us log our Unit Tests
 	public static void logStatus(String type, String message, String status) {
@@ -35,14 +41,16 @@ public class testCase_03 {
 
 	// Iinitialize webdriver for our Unit Tests
 	@BeforeClass(enabled = true, alwaysRun = true)
-	public static void createDriver() throws MalformedURLException {
+	public static void createDriver() throws IOException {
         logStatus("driver", "Initializing driver", "Started");
 		driver = DriverSingleton.getDriver();
+		report = ReportSingleton.getExtentReport();
     }
 
 	@Test(description = "For testing booking and cancellation", groups = {"Booking and Cancellation Flow"}, dataProvider = "data-provider", dataProviderClass = DP.class, enabled = true, priority = 3)
     public static void TestCase03(String userName, String password, String searchCity, String adventureName, String guestName, String date, String count) throws InterruptedException
 	{
+		ExtentTest test = report.createTest("TestCase03-Qtrip","For testing booking and cancellation");
 		SoftAssert sa = new SoftAssert();
 		WebDriverWait wait = new WebDriverWait(driver, 10);
 		
@@ -100,12 +108,19 @@ public class testCase_03 {
 		driver.get(driver.getCurrentUrl()); // page refreshed
 
 		sa.assertTrue(historyPage.reservationDetailsElements.isEmpty(), "reservation is not cancelled even after cancel click");	
+		if(historyPage.reservationDetailsElements.isEmpty()){
+			test.log(Status.PASS, "Reservation is cancelled");
+		}
+		else{
+			test.log(Status.FAIL,"Test Failed : "+"reservation is not cancelled even after cancel click");
+		}
 		sa.assertAll();
     }
 
 
     @AfterClass(alwaysRun = true, enabled = false)
 	public void closeDriver() {
+		report.flush();
 		System.out.println("Quit Driver");
 			driver.close();
             driver.quit();
